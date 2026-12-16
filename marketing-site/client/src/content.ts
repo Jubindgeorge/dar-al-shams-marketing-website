@@ -1,7 +1,7 @@
 export type Locale = 'en' | 'ar';
 
 export const company = {
-  name: 'Dar Al Shams',
+  name: 'DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C.',
   phoneDisplay: '+971 50 791 7947',
   phoneE164: '971507917947',
   email: 'connectdaralshams@gmail.com',
@@ -39,7 +39,7 @@ export const copy = {
     name: 'Full name', phone: 'Phone / WhatsApp', service: 'Service of interest', message: 'How can we help?', submit: 'Send enquiry',
     choose: 'Choose a service', privacy: 'By submitting, you agree that Dar Al Shams may use these details to respond to your enquiry. Do not submit passport, Emirates ID or other sensitive documents through this form.',
     success: 'Thank you. Your enquiry has been received.', error: 'We could not submit your enquiry right now. Please contact us by phone or WhatsApp.',
-    footer: 'Documents Clearing Services', about: 'Practical support, clear communication.', services: 'Services', contact: 'Contact', call: 'Call us', whatsapp: 'Chat on WhatsApp',
+    footer: 'Document Clearing Services L.L.C.', about: 'Practical support, clear communication.', services: 'Services', contact: 'Contact', call: 'Call us', whatsapp: 'Chat on WhatsApp',
     language: 'العربية', location: 'Sharjah, Dubai, UAE', rights: 'All rights reserved.',
     note: 'Service details and eligibility are confirmed individually. Processing times and outcomes depend on the relevant authority and case.'
   },
