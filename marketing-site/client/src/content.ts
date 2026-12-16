@@ -19,7 +19,7 @@ export const services = [
 
 export const copy = {
   en: {
-    eyebrow: 'DOCUMENTS CLEARING SERVICES',
+    eyebrow: 'DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C.',
     title: 'Clear processes.\nConfident next steps.',
     intro: 'Talk to Dar Al Shams about your document clearance needs. Our team can help you understand the next steps for your enquiry.',
     primary: 'Get a consultation',
@@ -39,7 +39,7 @@ export const copy = {
     name: 'Full name', phone: 'Phone / WhatsApp', service: 'Service of interest', message: 'How can we help?', submit: 'Send enquiry',
     choose: 'Choose a service', privacy: 'By submitting, you agree that Dar Al Shams may use these details to respond to your enquiry. Do not submit passport, Emirates ID or other sensitive documents through this form.',
     success: 'Thank you. Your enquiry has been received.', error: 'We could not submit your enquiry right now. Please contact us by phone or WhatsApp.',
-    footer: 'Document Clearing Services L.L.C.', about: 'Practical support, clear communication.', services: 'Services', contact: 'Contact', call: 'Call us', whatsapp: 'Chat on WhatsApp',
+    footer: 'DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C.', about: 'Practical support, clear communication.', services: 'Services', contact: 'Contact', call: 'Call us', whatsapp: 'Chat on WhatsApp',
     language: 'العربية', location: 'Sharjah, Dubai, UAE', rights: 'All rights reserved.',
     note: 'Service details and eligibility are confirmed individually. Processing times and outcomes depend on the relevant authority and case.'
   },
