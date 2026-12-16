@@ -27,7 +27,7 @@ export default function App() {
   const publicServices = Array.isArray(cms?.services) ? cms.services : services;
   const pageTitle = cms?.settings ? (isArabic ? cms.settings.homeTitleAr : cms.settings.homeTitleEn).replace(/\\n/g, '\n') : t.title;
   const pageIntro = cms?.settings ? (isArabic ? cms.settings.homeIntroAr : cms.settings.homeIntroEn) : t.intro;
-  const whatsappUrl = useMemo(() => 'https://wa.me/' + publicCompany.phoneE164 + '?text=' + encodeURIComponent(isArabic ? 'مرحباً دار الشمس، أود الاستفسار عن خدماتكم.' : 'Hello Dar Al Shams, I would like to enquire about your services.'), [isArabic]);
+  const whatsappUrl = useMemo(() => 'https://wa.me/' + publicCompany.phoneE164 + '?text=' + encodeURIComponent(isArabic ? 'مرحباً دار الشمس، أود الاستفسار عن خدماتكم.' : 'Hello, I would like to enquire with DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C. about your services.'), [isArabic]);
 
   async function submitLead(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
