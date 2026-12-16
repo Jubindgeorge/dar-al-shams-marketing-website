@@ -61,9 +61,9 @@ export default function App() {
   return <div className={isArabic ? 'site arabic' : 'site'} dir={isArabic ? 'rtl' : 'ltr'} lang={locale}>
     <div className="topline"><div className="wrap topline-inner"><span><span className="live-dot" /> {t.eyebrow}</span><span className="top-contact"><a href={'tel:+' + publicCompany.phoneE164}><Phone size={14} /> {publicCompany.phoneDisplay}</a><span className="top-separator">·</span><span>{publicCompany.location}</span></span></div></div>
     <header className="header"><div className="wrap nav">
-      <a className="brand" href="#home" aria-label="Dar Al Shams home">
-        <img src="/brand/LOGO.png" alt="Dar Al Shams official logo" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
-        <span className="brand-text"><strong>DAR AL SHAMS</strong><small>DOCUMENT CLEARING SERVICES L.L.C.</small></span>
+      <a className="brand" href="#home" aria-label="DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C. home">
+        <img src="/brand/LOGO.png" alt="DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C. official logo" onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
+        <span className="brand-text"><strong>DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C.</strong></span>
       </a>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'}><a href="#services" onClick={() => setMenuOpen(false)}>{t.services}</a><a href="#process" onClick={() => setMenuOpen(false)}>{isArabic ? 'طريقة العمل' : 'How it works'}</a><a href="#contact" onClick={() => setMenuOpen(false)}>{t.contact}</a></nav>
       <div className="nav-actions"><button className="language-button" onClick={() => setLocale(isArabic ? 'en' : 'ar')}>{t.language}</button><a className="button button-dark nav-cta" href="#contact">{t.primary}<ArrowUpRight size={16} /></a><button className="mobile-menu" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>
@@ -86,6 +86,6 @@ export default function App() {
       </div></section>
     </main>
 
-    <footer className="footer"><div className="wrap footer-main"><div className="footer-brand"><span className="footer-monogram">DS</span><div><strong>DAR AL SHAMS</strong><small>DOCUMENT CLEARING SERVICES L.L.C.</small></div></div><p>{t.about}</p><div className="footer-social"><a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a><a href={'tel:+' + publicCompany.phoneE164} aria-label="Call"><Phone /></a></div></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C. {t.rights}</span><span>{publicCompany.location}</span></div></footer>
+    <footer className="footer"><div className="wrap footer-main"><div className="footer-brand"><span className="footer-monogram">DS</span><div><strong>DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C.</strong></div></div><p>{t.about}</p><div className="footer-social"><a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a><a href={'tel:+' + publicCompany.phoneE164} aria-label="Call"><Phone /></a></div></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} DAR AL SHAMS DOCUMENT CLEARING SERVICES L.L.C. {t.rights}</span><span>{publicCompany.location}</span></div></footer>
   </div>;
 }
