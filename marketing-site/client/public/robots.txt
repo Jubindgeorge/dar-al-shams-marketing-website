@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dar-al-shams-marketing.vercel.app/sitemap.xml
