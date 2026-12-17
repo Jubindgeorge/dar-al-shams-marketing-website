@@ -10,7 +10,8 @@ Implemented on the isolated branch:
 - `/api/ready` to distinguish API liveness from database readiness.
 - Vercel `/api/*` proxy configuration with production default and branch-specific preview origin.
 - Baseline response security headers for the Vercel frontend.
-- CSV export neutralises spreadsheet formula prefixes in customer-controlled fields.
+- Accurate Organization structured data for search engines, without inventing a physical address.
+- CSV export neutralises spreadsheet formula prefixes and includes a UTF-8 BOM for Arabic text.
 
 Preview safety:
 - PR #17 Vercel preview uses the matching Render PR API service.
@@ -19,8 +20,8 @@ Preview safety:
 - No production branch, live deployment, DNS, domain registration, or ERP/Firebase data has been changed.
 
 Verification:
-- Vercel preview build for the environment-aware config completed successfully.
-- Render API preview TypeScript build/start is being verified separately.
+- Vercel preview build for the environment-aware config completed successfully (latest source changes still require their final build).
+- Render API preview compiled the React client and TypeScript API successfully; the preview API process started successfully.
 - Browser interaction, API proxy requests, mobile/RTL visual review, and admin login/session still require end-to-end verification.
 
 ## Implemented in the feature branch
