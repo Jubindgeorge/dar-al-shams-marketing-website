@@ -20,8 +20,8 @@ Preview safety:
 - No production branch, live deployment, DNS, domain registration, or ERP/Firebase data has been changed.
 
 Verification:
-- Vercel preview build for the environment-aware config completed successfully (latest source changes still require their final build).
-- Render API preview compiled the React client and TypeScript API successfully; the preview API process started successfully.
+- Final Vercel preview build for the latest branch commit completed successfully.
+- Final Render PR preview build completed successfully for both the React client and TypeScript API; the preview API process started successfully.
 - Browser interaction, API proxy requests, mobile/RTL visual review, and admin login/session still require end-to-end verification.
 
 ## Implemented in the feature branch
