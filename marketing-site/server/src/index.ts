@@ -26,6 +26,10 @@ app.use(cors({
   allowedHeaders: ['Content-Type']
 }));
 app.use(express.json({ limit: '20kb' }));
+app.use('/api/admin', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 app.use('/api/public/leads', rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false }));
 app.use('/api/admin/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false }));
 
@@ -129,6 +133,8 @@ app.post('/api/public/leads', async (req, res) => {
   if (!parsed.success) return res.status(400).json({ error: 'Please check the enquiry details and try again.' });
   if (!database) return res.status(503).json({ error: 'Enquiry service is not configured yet.' });
   try {
+    const service = await database.collection('cms_services').findOne({ id: parsed.data.service, published: true }, { projection: { _id: 1 } });
+    if (!service) return res.status(400).json({ error: 'Please choose a currently available service.' });
     const now = new Date();
     const doc = { ...parsed.data, status: 'new', createdAt: now, updatedAt: now, consentedAt: now, consentPurpose: 'respond-to-enquiry' };
     const result = await database.collection('leads').insertOne(doc);
