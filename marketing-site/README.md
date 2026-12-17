@@ -15,6 +15,12 @@ This application is isolated under `marketing-site/` on the `feature/public-mark
 2. `cd marketing-site/server && cp .env.example .env && npm install && npm run dev`
 3. Set `VITE_API_BASE_URL=http://localhost:4000` in the client environment if the API is running locally.
 
+## Hosting and API routing
+
+- The Vercel frontend uses `client/vercel.ts` to proxy `/api/*` to the Express API on Render. Production builds use the production API origin; preview builds require an explicit branch-scoped `VITE_API_PROXY_ORIGIN`, so an unconfigured preview does not silently write to production.
+- The PR #17 preview is configured to use its matching Render preview API and a separate MongoDB database name (`dar_al_shams_marketing_pr17_preview`). Do not submit real customer information to preview environments.
+- The Render static-site deployment remains configured separately. Keep its existing API environment settings until the Vercel production proxy is reviewed and approved.
+
 ## Before public launch
 - The original ERP logo assets `LOGO.png`, `LOGO.jpeg`, and `logo white .png` have been copied unchanged into `client/public/brand/`. The site logo and favicon use the local `/brand/LOGO.png` asset; verify the white variant on dark backgrounds during visual review.
 - Service cards in `client/src/content.ts` are initial drafts inferred from the ERP workflow and must be approved by management before advertising.
