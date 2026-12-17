@@ -1,5 +1,29 @@
 # Admin Dashboard and Production Readiness
 
+## Redroot-plus upgrade — 17 December 2026 (PR #17)
+
+Implemented on the isolated branch:
+- Keyboard skip navigation and accessible mobile navigation state/labels.
+- Explicit bilingual enquiry consent; the API rejects submissions without consent and records `consentedAt`.
+- Privacy summary and a visible warning not to submit passport, Emirates ID, bank or other sensitive documents through the enquiry form.
+- Controlled service selection and WhatsApp links that refresh when CMS contact settings change.
+- `/api/ready` to distinguish API liveness from database readiness.
+- Vercel `/api/*` proxy configuration with production default and branch-specific preview origin.
+- Baseline response security headers for the Vercel frontend.
+- Accurate Organization structured data for search engines, without inventing a physical address.
+- CSV export neutralises spreadsheet formula prefixes and includes a UTF-8 BOM for Arabic text.
+
+Preview safety:
+- PR #17 Vercel preview uses the matching Render PR API service.
+- The Render PR API service is configured with a separate database name: `dar_al_shams_marketing_pr17_preview`.
+- Do not submit real customer information or test against the production API/database from a preview.
+- No production branch, live deployment, DNS, domain registration, or ERP/Firebase data has been changed.
+
+Verification:
+- Final Vercel preview build for the latest branch commit completed successfully.
+- Final Render PR preview build completed successfully for both the React client and TypeScript API; the preview API process started successfully.
+- Browser interaction, API proxy requests, mobile/RTL visual review, and admin login/session still require end-to-end verification.
+
 ## Implemented in the feature branch
 - Admin control centre with overview, website settings, services management, and enquiries navigation.
 - Authenticated CMS API to save bilingual homepage title/intro, phone, email, location, and service entries to MongoDB.

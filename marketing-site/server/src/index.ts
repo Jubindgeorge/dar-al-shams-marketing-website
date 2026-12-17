@@ -26,6 +26,10 @@ app.use(cors({
   allowedHeaders: ['Content-Type']
 }));
 app.use(express.json({ limit: '20kb' }));
+app.use('/api/admin', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 app.use('/api/public/leads', rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false }));
 app.use('/api/admin/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false }));
 
@@ -35,7 +39,8 @@ const leadSchema = z.object({
   service: z.string().trim().min(2).max(40).regex(/^[a-z0-9-]+$/),
   message: z.string().trim().max(1500).optional().default(''),
   locale: z.enum(['en', 'ar']).default('en'),
-  source: z.literal('website').default('website')
+  source: z.literal('website').default('website'),
+  consent: z.literal(true)
 });
 const loginSchema = z.object({ email: z.string().trim().email().max(254), password: z.string().min(1).max(256) });
 const statusSchema = z.object({ status: z.enum(['new', 'contacted', 'in_progress', 'closed']) });
@@ -119,14 +124,19 @@ function requireAdmin(req: Request, res: Response, next: NextFunction) {
 }
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'dar-al-shams-marketing-api' }));
+app.get('/api/ready', (_req, res) => database
+  ? res.status(200).json({ status: 'ready', database: 'connected' })
+  : res.status(503).json({ status: 'not_ready', database: 'unavailable' }));
 
 app.post('/api/public/leads', async (req, res) => {
   const parsed = leadSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Please check the enquiry details and try again.' });
   if (!database) return res.status(503).json({ error: 'Enquiry service is not configured yet.' });
   try {
+    const service = await database.collection('cms_services').findOne({ id: parsed.data.service, published: true }, { projection: { _id: 1 } });
+    if (!service) return res.status(400).json({ error: 'Please choose a currently available service.' });
     const now = new Date();
-    const doc = { ...parsed.data, status: 'new', createdAt: now, updatedAt: now, consentPurpose: 'respond-to-enquiry' };
+    const doc = { ...parsed.data, status: 'new', createdAt: now, updatedAt: now, consentedAt: now, consentPurpose: 'respond-to-enquiry' };
     const result = await database.collection('leads').insertOne(doc);
     return res.status(201).json({ id: result.insertedId.toString(), status: 'received' });
   } catch (error) {
