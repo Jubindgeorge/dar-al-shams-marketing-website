@@ -21,7 +21,7 @@ export default function App() {
   const apiBase = ((import.meta as any).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '');
   useEffect(() => {
     let active = true;
-    fetch(apiBase + '/api/public/cms').then(r => r.ok ? r.json() : null).then(data => { if (active && data) setCms(data); }).catch(() => {});
+    fetch(apiBase + '/api/public/cms', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(data => { if (active && data) setCms(data); }).catch(() => {});
     return () => { active = false; };
   }, [apiBase]);
   const publicCompany = cms?.settings ? { ...company, ...cms.settings } : company;
