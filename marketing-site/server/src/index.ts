@@ -35,7 +35,8 @@ const leadSchema = z.object({
   service: z.string().trim().min(2).max(40).regex(/^[a-z0-9-]+$/),
   message: z.string().trim().max(1500).optional().default(''),
   locale: z.enum(['en', 'ar']).default('en'),
-  source: z.literal('website').default('website')
+  source: z.literal('website').default('website'),
+  consent: z.literal(true)
 });
 const loginSchema = z.object({ email: z.string().trim().email().max(254), password: z.string().min(1).max(256) });
 const statusSchema = z.object({ status: z.enum(['new', 'contacted', 'in_progress', 'closed']) });
@@ -119,6 +120,9 @@ function requireAdmin(req: Request, res: Response, next: NextFunction) {
 }
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'dar-al-shams-marketing-api' }));
+app.get('/api/ready', (_req, res) => database
+  ? res.status(200).json({ status: 'ready', database: 'connected' })
+  : res.status(503).json({ status: 'not_ready', database: 'unavailable' }));
 
 app.post('/api/public/leads', async (req, res) => {
   const parsed = leadSchema.safeParse(req.body);
@@ -126,7 +130,7 @@ app.post('/api/public/leads', async (req, res) => {
   if (!database) return res.status(503).json({ error: 'Enquiry service is not configured yet.' });
   try {
     const now = new Date();
-    const doc = { ...parsed.data, status: 'new', createdAt: now, updatedAt: now, consentPurpose: 'respond-to-enquiry' };
+    const doc = { ...parsed.data, status: 'new', createdAt: now, updatedAt: now, consentedAt: now, consentPurpose: 'respond-to-enquiry' };
     const result = await database.collection('leads').insertOne(doc);
     return res.status(201).json({ id: result.insertedId.toString(), status: 'received' });
   } catch (error) {
