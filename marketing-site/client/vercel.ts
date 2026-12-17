@@ -1,4 +1,4 @@
-const previewApiOrigin = process.env.VITE_API_PROXY_ORIGIN?.replace(/\\/+$/, "");
+const previewApiOrigin = process.env.VITE_API_PROXY_ORIGIN || "";
 const productionApiOrigin = "https://dar-al-shams-marketing-api.onrender.com";
 const apiOrigin = previewApiOrigin || (process.env.VERCEL_ENV === "production" ? productionApiOrigin : "");
 
